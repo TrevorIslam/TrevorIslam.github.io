@@ -480,3 +480,6 @@ table { border-collapse: separate; border-spacing: 0; }
   thead th { white-space: normal; font-size: 0.6875rem; letter-spacing: 0.03em; }
   .prose .code-links .k { display: block; margin-left: 0; }
 }
+
+.prose figure { margin: 1.5rem 0; }
+.prose figure img { display: block; max-width: 100%; height: auto; border-radius: 6px; background: #fff; }

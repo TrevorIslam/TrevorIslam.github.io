@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Numerical integration and chaos in the double pendulum &middot; Trevor Islam</title>
+  <meta name="description" content="A double pendulum simulator comparing Euler, RK2, and RK4: energy drift, convergence order, and a measured Lyapunov exponent.">
+  <link rel="canonical" href="https://trevorislam.github.io/projects/double-pendulum/">
+  <meta name="author" content="Trevor Islam">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Trevor Islam">
+  <meta property="og:title" content="Numerical integration and chaos in the double pendulum">
+  <meta property="og:description" content="A double pendulum simulator comparing Euler, RK2, and RK4: energy drift, convergence order, and a measured Lyapunov exponent.">
+  <meta property="og:url" content="https://trevorislam.github.io/projects/double-pendulum/">
+  <meta property="og:image" content="https://trevorislam.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="home" href="/">Trevor Islam</a>
+    <nav aria-label="Primary">
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/resume.pdf">Resume</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-head">
+        <p class="kicker">PHYSICS 113 final project, with a partner &middot; 2025</p>
+        <h1>Numerical integration and chaos in the double pendulum</h1>
+        <p class="dek">A double pendulum is about the simplest system that is clearly chaotic. My partner and I derived its equations of motion and built a real-time simulator that runs several pendulums side by side under different integrators. Later I added a headless analysis that measures how each method fails.</p>
+        <ul class="facts">
+          <li><b>Stack</b>Python, NumPy, SciPy, Matplotlib, PyQtGraph</li>
+          <li><b>Code</b><a href="https://github.com/TrevorIslam/double-pendulum">TrevorIslam/double-pendulum</a></li>
+        </ul>
+      </header>
+
+      <div class="prose">
+        <h2>Question</h2>
+        <p>How much does the choice of numerical integrator matter for a chaotic system, and how fast do nearly identical starting conditions stop agreeing?</p>
+
+        <h2>Approach</h2>
+        <p><strong>Model.</strong> Equations of motion from the Lagrangian of two point masses on rigid, massless rods, integrated with forward Euler, midpoint RK2, and classical RK4 at a fixed timestep.</p>
+        <p><strong>Analysis.</strong> Total energy over 30 seconds for each method; global error against a fine reference solution across timesteps, with the order read off the slope of a log-log fit; and the largest Lyapunov exponent, estimated with the Benettin renormalization method and cross-checked by fitting the divergence of two trajectories that start 10<sup>&minus;8</sup> apart.</p>
+
+        <h2>Results</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Measurement</th><th scope="col" class="n">Euler</th><th scope="col" class="n">RK2</th><th scope="col" class="n">RK4</th></tr></thead>
+            <tbody>
+              <tr><td>Energy drift, 30 s at dt = 0.01 s, from (120&deg;, 90&deg;)</td><td class="n">+454%</td><td class="n">+0.22%</td><td class="n">&minus;2&times;10<sup>&minus;6</sup></td></tr>
+              <tr><td>Convergence order (fitted slope)</td><td class="n">1.02</td><td class="n">1.97</td><td class="n">3.88</td></tr>
+            </tbody>
+            <caption>Expected orders are 1, 2, and 4; the RK4 fit uses four timesteps before round-off takes over.</caption>
+          </table>
+        </div>
+        <p>Starting from (120&deg;, 120&deg;), the largest Lyapunov exponent is about <strong>1.4 s<sup>&minus;1</sup></strong> (Benettin; direct divergence fits give 1.14 &plusmn; 0.11 s<sup>&minus;1</sup> over 1&ndash;9 s), so two starts 10<sup>&minus;8</sup> apart become unrelated within about 10 seconds. The simulator's default start, (120&deg;, 90&deg;), turned out not to be chaotic at all: its exponent is near zero.</p>
+        <figure><img src="/assets/pendulum/energy_drift.png" alt="Total energy over time for Euler, RK2 and RK4" loading="lazy" style="display:block;max-width:100%;height:auto;border-radius:6px;background:#fff"></figure>
+        <figure><img src="/assets/pendulum/convergence.png" alt="Log-log error versus timestep with fitted slopes" loading="lazy" style="display:block;max-width:100%;height:auto;border-radius:6px;background:#fff"></figure>
+        <figure><img src="/assets/pendulum/divergence.gif" alt="Three double pendulums from nearly identical starts diverging" loading="lazy" style="display:block;max-width:100%;height:auto;border-radius:6px;background:#fff"></figure>
+
+        <h2>What I learned</h2>
+        <ul>
+          <li>Conservation laws are the cheapest test of a simulator: Euler's energy error is visible in seconds, long before the trajectory looks wrong.</li>
+          <li>A conserved energy does not mean correct physics. Our triple pendulum conserved energy perfectly while its velocity terms were wrong; only an independent check against the EulerThe analysis exposed a sign error in our triple pendulum's equations that energy plots could never have caught.ndash;Lagrange equations caught it.</li>
+          <li>Chaos is a property of the starting point, not the system as a whole, so the exponent has to be measured where you actually run.</li>
+        </ul>
+
+        <h2>Code</h2>
+        <ul class="code-links">
+          <li><a href="https://github.com/TrevorIslam/double-pendulum">github.com/TrevorIslam/double-pendulum</a><span class="k">source</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <nav class="next" aria-label="More projects"><a href="/projects/epl-pricing/">&larr; EPL pricing</a><a href="/projects/front-studs/">Front Studs Soccer &rarr;</a></nav>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Trevor Islam</span>
+    <a href="mailto:tdislam@stanford.edu">tdislam@stanford.edu</a>
+  </footer>
+</div>
+</body>
+</html>
