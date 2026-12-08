@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Q-learning for multi-player Liar's Dice &middot; Trevor Islam</title>
+  <meta name="description" content="A Julia game engine, POMDP formulation, and DQN agent for three-player Liar's Dice. CS 238 final project at Stanford.">
+  <link rel="canonical" href="https://trevorislam.github.io/projects/liars-dice/">
+  <meta name="author" content="Trevor Islam">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Trevor Islam">
+  <meta property="og:title" content="Deep Q-learning for multi-player Liar's Dice">
+  <meta property="og:description" content="A Julia game engine, POMDP formulation, and DQN agent for three-player Liar's Dice. CS 238 final project at Stanford.">
+  <meta property="og:url" content="https://trevorislam.github.io/projects/liars-dice/">
+  <meta property="og:image" content="https://trevorislam.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="home" href="/">Trevor Islam</a>
+    <nav aria-label="Primary">
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/resume.pdf">Resume</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-head">
+        <p class="kicker">CS 238, Decision Making under Uncertainty &middot; Fall 2025</p>
+        <h1>Deep Q-learning for multi-player Liar's Dice</h1>
+        <p class="dek">Liar's Dice is a bluffing game with hidden information: you see only your own dice and must decide whether to raise the bid or call &ldquo;Liar.&rdquo; For our CS 238 final project, my partner and I built a game engine, cast it as a POMDP, and trained a Deep Q-Network to play it.</p>
+        <ul class="facts">
+          <li><b>Stack</b>Julia, POMDPs.jl, Flux</li>
+          <li><b>Code</b><a href="https://github.com/TrevorIslam/LiarsDice">TrevorIslam/LiarsDice</a></li>
+        </ul>
+      </header>
+
+      <div class="prose">
+        <h2>Question</h2>
+        <p>Can a value-based reinforcement learning agent learn to play multi-player Liar's Dice well against sensible opponents, and how much does what it learns depend on who it trained against?</p>
+
+        <h2>Approach</h2>
+        <p><strong>Simulator.</strong> A from-scratch game engine: bids of (quantity, face) or a &ldquo;Liar&rdquo; call, legal-action masking, ones wild, the loser of each challenge drops a die, eliminated players are skipped, and a new round is rolled after every call. The configuration we studied is 3 players with 5 dice each.</p>
+        <p><strong>POMDP.</strong> The ego player observes only its own dice, the last bid, and how many dice each player has left. A generative model (<code>gen</code> in POMDPs.jl) applies the ego action, then rolls opponents forward under a fixed opponent policy until it is the ego player's turn again. Reward is +1 when another player loses a die and &minus;1 when the ego player does.</p>
+        <p><strong>Opponents.</strong> Three hand-written policies: random; <em>conservative</em>, which calls &ldquo;Liar&rdquo; when the bid exceeds its own count plus the expected count among unseen dice (plus a margin) and otherwise raises minimally; and <em>aggressive</em>, which opens high on its best face and calls only on near-impossible bids. The <em>mixed</em> opponent picks one of the three at random on every move.</p>
+        <p><strong>Learning.</strong> A DQN that scores (observation, action) pairs: 21 observation features plus 9 action features feed a 30&ndash;32&ndash;32&ndash;1 ReLU network. Experience replay (10k), target network synced every 1,000 updates, &epsilon;-greedy decaying from 1.0 to 0.05, and the bootstrap maximum taken over legal actions only. Training ran in two phases: 2,000 episodes against random opponents, then fine-tuning against the mixed opponent.</p>
+
+        <h2>Results</h2>
+        <p>Game-win rate of each ego policy over 2,000 full three-player games per cell. A &ldquo;win&rdquo; means the ego player is the last one with dice; with three players, random play against random opponents should win about a third of games, and does.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Ego policy</th><th scope="col" class="n">vs mixed</th><th scope="col" class="n">vs random</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Random</td><td class="n">2.2%</td><td class="n">33.2%</td></tr>
+              <tr><td>Aggressive heuristic</td><td class="n">27.4%</td><td class="n">93.0%</td></tr>
+              <tr><td>Mixed heuristic</td><td class="n">35.4%</td><td class="n">&mdash;</td></tr>
+              <tr><td>Conservative heuristic</td><td class="n">98.6%</td><td class="n">99.4%</td></tr>
+              <tr><td>DQN, phase 1 (random opponents only)</td><td class="n">2.9%</td><td class="n">92.9%</td></tr>
+              <tr class="hl"><td>DQN, final (fine-tuned on mixed)</td><td class="n">99.4%</td><td class="n">99.8%</td></tr>
+            </tbody>
+            <caption>2,000 games per cell, 3 players &times; 5 dice, ones wild. Standard errors are roughly 0.2 to 1.1 percentage points.</caption>
+          </table>
+        </div>
+        <p>Two results matter. First, the phase-1 agent, trained only against random opponents, collapses to 2.9% once opponents play sensibly; fine-tuning against the heuristics brings it to 99.4%. Second, the simple conservative heuristic already wins 98.6% in the same setting, so the final agent matches the best hand-written strategy and edges it by under a percentage point. It does not dominate it.</p>
+
+        <h2>What I learned</h2>
+        <ul>
+          <li>An agent overfits to its opponents just as a model overfits to its training data. The distribution of opponents is part of the training set.</li>
+          <li>Simple expected-value reasoning goes a long way. A rule that calls when a bid exceeds what the unseen dice should contain is a strong baseline, and any learned agent should be measured against it, not against random play.</li>
+          <li>The metric needs to be the thing you care about. My original evaluation counted an episode as a &ldquo;win&rdquo; when cumulative reward was positive, which overstates how often the agent wins the game; the table above counts actual game wins.</li>
+        </ul>
+        <p>Next steps we would want before calling this finished: self-play or a population of past agents, a head-to-head against the conservative heuristic alone, an exact Bayesian baseline for the probability a bid is true, other table sizes, and several training seeds.</p>
+
+        <h2>Code</h2>
+        <ul class="code-links">
+          <li><a href="https://github.com/TrevorIslam/LiarsDice">github.com/TrevorIslam/LiarsDice</a><span class="k">Julia simulator, POMDP wrapper, policies, training</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <nav class="next" aria-label="More projects"><a href="/#projects">&larr; All projects</a><a href="/projects/epl-pricing/">EPL pricing &rarr;</a></nav>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Trevor Islam</span>
+    <a href="mailto:tdislam@stanford.edu">tdislam@stanford.edu</a>
+  </footer>
+</div>
+</body>
+</html>

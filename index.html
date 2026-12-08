@@ -1,59 +1,177 @@
+<!doctype html>
+<html lang="en">
 <head>
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.6.1/p5.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trevor Islam</title>
+  <meta name="description" content="Trevor Islam studies physics at Stanford and works on machine learning, quantitative modeling, and decision making under uncertainty.">
+  <link rel="canonical" href="https://trevorislam.github.io/">
+  <meta name="author" content="Trevor Islam">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Trevor Islam">
+  <meta property="og:title" content="Trevor Islam">
+  <meta property="og:description" content="Physics at Stanford. Machine learning, quantitative modeling, and decision making under uncertainty.">
+  <meta property="og:url" content="https://trevorislam.github.io/">
+  <meta property="og:image" content="https://trevorislam.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Trevor Islam, portrait and name">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Trevor Islam",
+    "url": "https://trevorislam.github.io/",
+    "email": "mailto:tdislam@stanford.edu",
+    "image": "https://trevorislam.github.io/assets/headshot.jpg",
+    "affiliation": {"@type": "CollegeOrUniversity", "name": "Stanford University"},
+    "sameAs": ["https://github.com/TrevorIslam", "https://www.linkedin.com/in/trevor-islam-462659202/"]
+  }
+  </script>
 </head>
 <body>
-  <div id="page-grid">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
 
-    <div id="title"
-      <h1 class="display-2"><center stlye="width: 70%; margin: auto;">Trevor Islam's Projects</center></h1>
-    </div>
+  <header class="topbar">
+    <a class="home" href="/" aria-current="page">Trevor Islam</a>
+    <nav aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="/resume.pdf">Resume</a>
+    </nav>
+  </header>
 
-    <div id="featured">
-      <div class="jumbotron">
-        <h1 class="display-4">Cake Eater!</h1>
-        <p class="lead">This is a very fun strategy game about a player eating cake.</p>
-        <hr class="my-4">
-        <p>Built in javascript</p>
-        <p class="lead">
-          <a class="btn btn-primary btn-lg" href="https://trevorislam.github.io/CakeEater/" target="blank" role="button">Play now!</a>
-        </p>
+  <main id="main">
+
+    <section class="hero" aria-labelledby="intro">
+      <div>
+        <h1 id="intro">Trevor Islam</h1>
+        <p class="role">B.S. Physics, Stanford University &middot; Class of 2027</p>
+        <p>I study physics at Stanford, with a concentration in computational physics. I'm interested in quantitative trading, machine learning, and decision making under uncertainty: problems where you have to act on incomplete information, then check honestly whether the model was any good.</p>
+        <p>I also captain the Stanford men's soccer team, which I joined as a walk-on.</p>
+        <ul class="links-inline" aria-label="Links">
+          <li><a href="mailto:tdislam@stanford.edu">tdislam@stanford.edu</a></li>
+          <li><a href="https://github.com/TrevorIslam">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/trevor-islam-462659202/">LinkedIn</a></li>
+          <li><a href="/resume.pdf">Resume (PDF)</a></li>
+        </ul>
       </div>
-    </div>
+      <picture class="portrait">
+        <source srcset="/assets/headshot.webp" type="image/webp">
+        <img src="/assets/headshot.jpg" alt="Portrait of Trevor Islam" width="480" height="600" fetchpriority="high">
+      </picture>
+    </section>
 
-    <div id="panel1">
-      <div class="card text-white bg-primary mb-3" style="max-width: 22rem;">
-        <a class="btn btn-secondary" href="https://trevorislam.github.io/Springs/" target="blank">Play Now!</a>
-        <div class="card-body">
-          <h4 class="card-title">Springs</h4>
-          <p class="card-text">This is an animation of oscilating springs modeled off of @beesandbombs twitter.</p>
-        </div>
-      </div>
-    </div>
+    <section id="projects" aria-labelledby="projects-h">
+      <h2 class="label" id="projects-h">Selected projects</h2>
+      <ul class="cards">
 
-    <div id="panel2">
-      <div class="card text-white bg-primary mb-3" style="max-width: 20rem;">
-        <a class="btn btn-secondary" href="https://trevorislam.github.io/Rings/" target="blank">Play Now!</a>
-        <div class="card-body">
-          <h4 class="card-title">Rings</h4>
-          <p class="card-text">This is an animation of orbiting particles from @beesandbombs.</p>
-        </div>
-      </div>
-    </div>
+        <li class="card">
+          <div class="card-head">
+            <h3><a href="/projects/liars-dice/">Deep Q-learning for multi-player Liar's Dice</a></h3>
+            <span class="meta">2025</span>
+          </div>
+          <p>A from-scratch game engine and POMDP formulation in Julia, with a DQN agent trained by curriculum against heuristic bidders. CS 238 final project, with a partner.</p>
+          <p class="result"><strong>99.4%</strong> game-win rate over 2,000 three-player games against mixed heuristic opponents, versus 35.4% for the mixed heuristic itself.</p>
+        </li>
 
-    <div id="panel3">
-      <div class="card text-white bg-primary mb-3" style="max-width: 20rem;">
-        <a class="btn btn-secondary" href="https://trevorislam.github.io/Math/" target="blank">Play Now!</a>
-        <div class="card-body">
-          <h4 class="card-title">Math</h4>
-          <p class="card-text">All of my projects relating to different mathematical concepts.</p>
-        </div>
-      </div>
-    </div>
+        <li class="card">
+          <div class="card-head">
+            <h3><a href="/projects/epl-pricing/">Pricing Premier League matches against the closing market</a></h3>
+            <span class="meta">2026</span>
+          </div>
+          <p>A maximum-likelihood Poisson model of 11 seasons of results, evaluated with proper scoring rules against vig-free closing odds.</p>
+          <p class="result">Time decay cut held-out log loss from 1.037 to <strong>1.012</strong> on 836 matches; the market scores 0.933, and the model does not beat it.</p>
+        </li>
 
-  </div>
+        <li class="card">
+          <div class="card-head">
+            <h3><a href="/projects/front-studs/">Front Studs Soccer</a></h3>
+            <span class="meta">2025</span>
+          </div>
+          <p>A founder project: a marketplace for booking coaching sessions with college players. I built the coach portal, booking and payment flow, and API. Pre-launch.</p>
+          <p class="tags">React, Vite, Express, Supabase, Stripe. Unfinished, not launched.</p>
+        </li>
+
+        <li class="card">
+          <div class="card-head">
+            <h3><a href="/projects/mental-math/">Mental math trainer</a></h3>
+            <span class="meta">2025</span>
+          </div>
+          <p>Timed multi-digit multiplication drills for trading-interview practice, with per-problem timing and session history.</p>
+          <p class="tags">Vanilla JavaScript, no dependencies. <a href="https://trevorislam.github.io/mentalmath/">Live</a></p>
+        </li>
+
+        <li class="card">
+          <div class="card-head">
+            <h3><a href="/projects/math-visualizations/">Math visualizations</a></h3>
+            <span class="meta">2018&ndash;2020</span>
+          </div>
+          <p>Interactive browser sketches: Fourier series drawn with epicycles, Newton's fractal, Julia and Mandelbrot sets, and a WebGL wave.</p>
+          <p class="tags">JavaScript, p5.js. Five live demos.</p>
+        </li>
+
+      </ul>
+    </section>
+
+
+    <section id="experience" aria-labelledby="experience-h">
+      <h2 class="label" id="experience-h">Experience</h2>
+      <ul class="rows">
+        <li class="row">
+          <h3>Captain <span class="org">&middot; Stanford Men's Soccer, NCAA Division I</span></h3>
+          <span class="when">2024&ndash;present</span>
+          <p>Joined the team as a walk-on freshman; became captain and the team's top scorer.</p>
+        </li>
+        <li class="row">
+          <h3>Data Analyst <span class="org">&middot; Harvard-Smithsonian Center for Astrophysics</span></h3>
+          <span class="when">2022</span>
+          <p>Analyzed Chandra X-ray Observatory data on X-ray binaries.</p>
+        </li>
+        <li class="row">
+          <h3>Programming Intern <span class="org">&middot; UCSF School of Medicine</span></h3>
+          <span class="when">2022</span>
+          <p>Built natural language processing models to detect bias in course evaluations.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="education" aria-labelledby="education-h">
+      <h2 class="label" id="education-h">Education</h2>
+      <ul class="rows">
+        <li class="row">
+          <h3>B.S. Physics, Computational Physics <span class="org">&middot; Stanford University</span></h3>
+          <span class="when">2027</span>
+          <p>GPA 4.09. Phi Beta Kappa (elected 2026). Interested in estimation, control, and optimization.</p>
+        </li>
+      </ul>
+      <p class="coursework"><span>Coursework</span> Machine Learning (CS 229), Decision Making under Uncertainty (CS 238), Algorithms (CS 161), Probability (CS 109), Applied Matrix Theory (MATH 104), Computational Physics (PHYSICS 113), General Relativity (PHYSICS 262, in progress), quantum mechanics, electrodynamics, partial differential equations.</p>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <h2 class="label" id="contact-h">Contact</h2>
+      <ul class="contact">
+        <li><span class="k">Email</span><a href="mailto:tdislam@stanford.edu">tdislam@stanford.edu</a></li>
+        <li><span class="k">GitHub</span><a href="https://github.com/TrevorIslam">github.com/TrevorIslam</a></li>
+        <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/trevor-islam-462659202/">linkedin.com/in/trevor-islam</a></li>
+        <li><span class="k">Resume</span><a href="/resume.pdf">resume.pdf</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Trevor Islam</span>
+    <span>Stanford, California</span>
+  </footer>
+</div>
 </body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing Premier League matches against the closing market &middot; Trevor Islam</title>
+  <meta name="description" content="A Poisson attack/defense model with time decay for EPL home/draw/away probabilities, evaluated against vig-free closing odds on 836 held-out matches.">
+  <link rel="canonical" href="https://trevorislam.github.io/projects/epl-pricing/">
+  <meta name="author" content="Trevor Islam">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Trevor Islam">
+  <meta property="og:title" content="Pricing Premier League matches against the closing market">
+  <meta property="og:description" content="A Poisson attack/defense model with time decay for EPL home/draw/away probabilities, evaluated against vig-free closing odds on 836 held-out matches.">
+  <meta property="og:url" content="https://trevorislam.github.io/projects/epl-pricing/">
+  <meta property="og:image" content="https://trevorislam.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="home" href="/">Trevor Islam</a>
+    <nav aria-label="Primary">
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/resume.pdf">Resume</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-head">
+        <p class="kicker">Independent project &middot; 2026</p>
+        <h1>Pricing Premier League matches against the closing market</h1>
+        <p class="dek">Can a transparent statistical model price football matches as well as the betting market? No, and the interesting part is measuring by how much.</p>
+        <ul class="facts">
+          <li><b>Stack</b>Python, SciPy, pandas</li>
+          <li><b>Code</b><a href="https://github.com/TrevorIslam/EPLModel">TrevorIslam/EPLModel</a></li>
+        </ul>
+      </header>
+
+      <div class="prose">
+        <h2>Question</h2>
+        <p>Given only historical results, how close can a goals-based model get to the bookmakers' closing prices for home, draw, and away, and is the remaining gap something a bettor could exploit?</p>
+
+        <h2>Approach</h2>
+        <p><strong>Data.</strong> Eleven Premier League seasons, 2014&ndash;15 through 2024&ndash;25, from Football-Data.co.uk: 4,180 matches. The benchmark is the bookmakers' average closing odds where available (2019&ndash;20 onward) and pre-match odds before that, converted to probabilities by normalizing 1/odds to remove the bookmaker margin.</p>
+        <p><strong>Model.</strong> Each team gets an attack and a defense strength, plus a shared home advantage; goals for each side are Poisson. Parameters are fit by weighted maximum likelihood (L-BFGS-B, with sum-to-zero constraints for identifiability). Home, draw, and away probabilities come from summing the independent-Poisson scoreline grid.</p>
+        <p><strong>Time decay.</strong> Diagnostics showed the baseline degrading as its team-strength estimates aged, so the improved model weights each match by exp(&minus;ln 2 &middot; age / half-life). The half-life is chosen on a chronological validation split inside the training data.</p>
+        <p><strong>Evaluation.</strong> A chronological 80/20 split; the test set is the last 836 matches (April 2023 to May 2025), with no information from the future. I report log loss and Brier score (proper scoring rules), accuracy, calibration tables, and a backtest that places a flat one-unit bet on the largest model-minus-market edge above a threshold.</p>
+
+        <h2>Results</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Metric</th><th scope="col" class="n">Baseline</th><th scope="col" class="n">Time decay</th><th scope="col" class="n">Market</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Log loss</td><td class="n">1.037</td><td class="n">1.012</td><td class="n">0.933</td></tr>
+              <tr><td>Brier score</td><td class="n">0.618</td><td class="n">0.604</td><td class="n">0.550</td></tr>
+              <tr><td>Accuracy</td><td class="n">49.4%</td><td class="n">51.0%</td><td class="n">58.3%</td></tr>
+              <tr><td>Backtest ROI, 2% edge threshold</td><td class="n">&minus;20.0%</td><td class="n">&minus;17.4%</td><td class="n">&mdash;</td></tr>
+              <tr><td>Bets placed</td><td class="n">769</td><td class="n">761</td><td class="n">&mdash;</td></tr>
+            </tbody>
+            <caption>836 held-out matches. Market probabilities are vig-free closing odds. Lower is better for log loss and Brier score. Selected half-life: 1,095 days.</caption>
+          </table>
+        </div>
+        <p>Time decay is a real improvement over the static model, but the market stays well ahead on every metric, and betting on the model's disagreements with the market loses money at every edge threshold I tried. The honest conclusion is that the closing market is efficient against a goals-only model, and the &ldquo;edges&rdquo; the model finds are mostly its own errors.</p>
+
+        <h2>What I learned</h2>
+        <ul>
+          <li>A strong benchmark changes the question. Beating a naive baseline is easy; the useful measurement is the size of the gap to the market and where it comes from.</li>
+          <li>Proper scoring rules and calibration tell you far more about a probabilistic model than accuracy does, and a backtest is a check on the model, not a target to optimize.</li>
+          <li>Chronological splits matter. Tuning the half-life on a validation window inside the training period keeps the test set clean.</li>
+          <li>The selected half-life sits at the edge of the search grid, so the grid should be extended. Natural next steps are a Dixon&ndash;Coles low-score correction, refitting before each matchday, and closing-line-value analysis.</li>
+        </ul>
+
+        <h2>Code</h2>
+        <ul class="code-links">
+          <li><a href="https://github.com/TrevorIslam/EPLModel">github.com/TrevorIslam/EPLModel</a><span class="k">pipeline, notebooks, write-up, saved results and plots</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <nav class="next" aria-label="More projects"><a href="/projects/liars-dice/">&larr; Liar's Dice</a><a href="/projects/front-studs/">Front Studs Soccer &rarr;</a></nav>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Trevor Islam</span>
+    <a href="mailto:tdislam@stanford.edu">tdislam@stanford.edu</a>
+  </footer>
+</div>
+</body>
+</html>

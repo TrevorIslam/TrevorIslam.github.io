@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math visualizations &middot; Trevor Islam</title>
+  <meta name="description" content="Interactive browser sketches: Fourier series with epicycles, Newton&#39;s fractal, Julia and Mandelbrot sets, and a WebGL wave.">
+  <link rel="canonical" href="https://trevorislam.github.io/projects/math-visualizations/">
+  <meta name="author" content="Trevor Islam">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Trevor Islam">
+  <meta property="og:title" content="Math visualizations">
+  <meta property="og:description" content="Interactive browser sketches: Fourier series with epicycles, Newton&#39;s fractal, Julia and Mandelbrot sets, and a WebGL wave.">
+  <meta property="og:url" content="https://trevorislam.github.io/projects/math-visualizations/">
+  <meta property="og:image" content="https://trevorislam.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="home" href="/">Trevor Islam</a>
+    <nav aria-label="Primary">
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/resume.pdf">Resume</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-head">
+        <p class="kicker">Early work &middot; 2018&ndash;2020</p>
+        <h1>Math visualizations</h1>
+        <p class="dek">Some of the first things I built were small interactive sketches of mathematical ideas. They are simple, but they are where my interest in computation started.</p>
+        <ul class="facts">
+          <li><b>Stack</b>JavaScript, p5.js</li>
+        </ul>
+      </header>
+
+      <div class="prose">
+        <h2>Question</h2>
+        <p>What does an abstract construction look like when you can draw it and change it in real time?</p>
+
+        <h2>The sketches</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Sketch</th><th scope="col">What it shows</th><th scope="col" class="n">Year</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://trevorislam.github.io/FourierSeries/">Fourier series</a></td><td>Draw a path; a discrete Fourier transform of the sampled points redraws it with rotating epicycles. Includes a frequency spectrum and sliders for amplitude threshold, speed, zoom, and resolution.</td><td class="n">2020</td></tr>
+              <tr><td><a href="https://trevorislam.github.io/NewtonsFractal/">Newton's fractal</a></td><td>Basins of attraction of Newton's method for complex polynomials, with hand-written complex-number and polynomial classes.</td><td class="n">2019&ndash;20</td></tr>
+              <tr><td><a href="https://trevorislam.github.io/JuliaSets/">Julia sets</a></td><td>Julia sets of the complex quadratic map.</td><td class="n">2020</td></tr>
+              <tr><td><a href="https://trevorislam.github.io/MandelbrotSet/">Mandelbrot set</a></td><td>The Mandelbrot set.</td><td class="n">2020</td></tr>
+              <tr><td><a href="https://trevorislam.github.io/Springs/">Springs</a></td><td>A WebGL grid of boxes whose heights oscillate with a phase that grows with distance from the center, producing a radial wave. After an animation by @beesandbombs.</td><td class="n">2018&ndash;19</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What I learned</h2>
+        <ul>
+          <li>Implementing the discrete Fourier transform directly from its definition, rather than calling a library, makes the link between frequency components and the drawn shape explicit: each term is one rotating circle.</li>
+          <li>The fractals are built on small hand-written complex-number and polynomial classes, which is a good way to internalize complex arithmetic and iteration.</li>
+        </ul>
+
+        <h2>Code</h2>
+        <ul class="code-links">
+          <li><a href="https://github.com/TrevorIslam/FourierSeries">TrevorIslam/FourierSeries</a></li>
+          <li><a href="https://github.com/TrevorIslam/NewtonsFractal">TrevorIslam/NewtonsFractal</a></li>
+          <li><a href="https://github.com/TrevorIslam/JuliaSets">TrevorIslam/JuliaSets</a></li>
+          <li><a href="https://github.com/TrevorIslam/MandelbrotSet">TrevorIslam/MandelbrotSet</a></li>
+          <li><a href="https://github.com/TrevorIslam/Springs">TrevorIslam/Springs</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <nav class="next" aria-label="More projects"><a href="/projects/mental-math/">&larr; Mental math trainer</a><a href="/#projects">All projects &rarr;</a></nav>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Trevor Islam</span>
+    <a href="mailto:tdislam@stanford.edu">tdislam@stanford.edu</a>
+  </footer>
+</div>
+</body>
+</html>

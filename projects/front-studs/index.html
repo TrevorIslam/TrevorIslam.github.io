@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Front Studs Soccer &middot; Trevor Islam</title>
+  <meta name="description" content="A founder project: a full-stack marketplace for booking coaching sessions with college soccer players, built with React, Express, Supabase, and Stripe.">
+  <link rel="canonical" href="https://trevorislam.github.io/projects/front-studs/">
+  <meta name="author" content="Trevor Islam">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Trevor Islam">
+  <meta property="og:title" content="Front Studs Soccer">
+  <meta property="og:description" content="A founder project: a full-stack marketplace for booking coaching sessions with college soccer players, built with React, Express, Supabase, and Stripe.">
+  <meta property="og:url" content="https://trevorislam.github.io/projects/front-studs/">
+  <meta property="og:image" content="https://trevorislam.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="home" href="/">Trevor Islam</a>
+    <nav aria-label="Primary">
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/resume.pdf">Resume</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="article-head">
+        <p class="kicker">Founder project &middot; February&ndash;June 2025</p>
+        <h1>Front Studs Soccer</h1>
+        <p class="dek">A marketplace where youth players book in-person or virtual training sessions with college players. I designed the product and built the stack myself. It never fully launched.</p>
+        <ul class="facts">
+          <li><b>Stack</b>React, Vite, TypeScript, Express, Supabase, Stripe</li>
+          <li><b>Status</b>Unfinished</li>
+        </ul>
+      </header>
+
+      <div class="prose">
+        <h2>Question</h2>
+        <p>Could I take a product from idea to a working system on my own: the data model, authentication, scheduling, and payments, for two kinds of users with different needs?</p>
+
+        <h2>Approach</h2>
+        <p>I designed the service offerings, pricing tiers, booking flow, and coach onboarding, then built three pieces:</p>
+        <ul>
+          <li><strong>Coach portal</strong> (React, Vite): sign-up and login, an approval gate before a coach goes live, a profile editor with image cropping, availability scheduling, and a dashboard.</li>
+          <li><strong>Player-facing site</strong> (React, TypeScript, Tailwind): services, coach pages, and a booking and payment flow.</li>
+          <li><strong>API</strong> (Node, Express): ten route modules covering auth, coaches, availability, players, cart, and payments, backed by Supabase authentication and Postgres, with Stripe payment intents and token-verifying middleware.</li>
+        </ul>
+        <p>I went through several prototypes between February and June 2025, moving the codebase from JavaScript to TypeScript along the way.</p>
+
+        <h2>Results</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Component</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><td>Coach portal</td><td>Onboarding, approval, profile, availability</td></tr>
+              <tr><td>Booking site</td><td>Service catalog, coach pages, checkout</td></tr>
+              <tr><td>REST API</td><td>10 route modules; Supabase auth and Postgres; Stripe</td></tr>
+              <tr><td>Status</td><td>Working prototypes; not launched, no users or revenue</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What I learned</h2>
+        <ul>
+          <li>How to scope a product: which features a first version needs for two different kinds of users, and which can wait.</li>
+          <li>How to model the data, so that coaches, availability, bookings, and payments fit together cleanly.</li>
+          <li>How to handle authentication and payments end to end, from the client through the API to Supabase and Stripe.</li>
+        </ul>
+
+        <h2>Code</h2>
+        <p>The code is being consolidated into a single repository. I'm happy to walk through it on request.</p>
+      </div>
+    </article>
+
+    <nav class="next" aria-label="More projects"><a href="/projects/epl-pricing/">&larr; EPL pricing</a><a href="/projects/mental-math/">Mental math trainer &rarr;</a></nav>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Trevor Islam</span>
+    <a href="mailto:tdislam@stanford.edu">tdislam@stanford.edu</a>
+  </footer>
+</div>
+</body>
+</html>
