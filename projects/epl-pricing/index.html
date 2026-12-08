@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pricing Premier League matches against the closing market &middot; Trevor Islam</title>
-  <meta name="description" content="A Poisson attack/defense model with time decay for EPL home/draw/away probabilities, evaluated against vig-free closing odds on 836 held-out matches.">
+  <meta name="description" content="A Poisson attack/defense model with time decay for EPL home/draw/away probabilities, evaluated against vig-free closing odds on 837 held-out matches.">
   <link rel="canonical" href="https://trevorislam.github.io/projects/epl-pricing/">
   <meta name="author" content="Trevor Islam">
   <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Trevor Islam">
   <meta property="og:title" content="Pricing Premier League matches against the closing market">
-  <meta property="og:description" content="A Poisson attack/defense model with time decay for EPL home/draw/away probabilities, evaluated against vig-free closing odds on 836 held-out matches.">
+  <meta property="og:description" content="A Poisson attack/defense model with time decay for EPL home/draw/away probabilities, evaluated against vig-free closing odds on 837 held-out matches.">
   <meta property="og:url" content="https://trevorislam.github.io/projects/epl-pricing/">
   <meta property="og:image" content="https://trevorislam.github.io/assets/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -57,7 +57,7 @@
         <p><strong>Data.</strong> Eleven Premier League seasons, 2014&ndash;15 through 2024&ndash;25, from Football-Data.co.uk: 4,180 matches. The benchmark is the bookmakers' average closing odds where available (2019&ndash;20 onward) and pre-match odds before that, converted to probabilities by normalizing 1/odds to remove the bookmaker margin.</p>
         <p><strong>Model.</strong> Each team gets an attack and a defense strength, plus a shared home advantage; goals for each side are Poisson. Parameters are fit by weighted maximum likelihood (L-BFGS-B, with sum-to-zero constraints for identifiability). Home, draw, and away probabilities come from summing the independent-Poisson scoreline grid.</p>
         <p><strong>Time decay.</strong> Diagnostics showed the baseline degrading as its team-strength estimates aged, so the improved model weights each match by exp(&minus;ln 2 &middot; age / half-life). The half-life is chosen on a chronological validation split inside the training data.</p>
-        <p><strong>Evaluation.</strong> A chronological 80/20 split; the test set is the last 836 matches (April 2023 to May 2025), with no information from the future. I report log loss and Brier score (proper scoring rules), accuracy, calibration tables, and a backtest that places a flat one-unit bet on the largest model-minus-market edge above a threshold.</p>
+        <p><strong>Evaluation.</strong> A chronological 80/20 split; the test set is the last 837 matches (April 2023 to May 2025), with no information from the future. I report log loss and Brier score (proper scoring rules), accuracy, calibration tables, and a backtest that places a flat one-unit bet on the largest model-minus-market edge above a threshold.</p>
 
         <h2>Results</h2>
         <div class="table-wrap">
@@ -66,13 +66,13 @@
               <tr><th scope="col">Metric</th><th scope="col" class="n">Baseline</th><th scope="col" class="n">Time decay</th><th scope="col" class="n">Market</th></tr>
             </thead>
             <tbody>
-              <tr><td>Log loss</td><td class="n">1.037</td><td class="n">1.012</td><td class="n">0.933</td></tr>
-              <tr><td>Brier score</td><td class="n">0.618</td><td class="n">0.604</td><td class="n">0.550</td></tr>
-              <tr><td>Accuracy</td><td class="n">49.4%</td><td class="n">51.0%</td><td class="n">58.3%</td></tr>
-              <tr><td>Backtest ROI, 2% edge threshold</td><td class="n">&minus;20.0%</td><td class="n">&minus;17.4%</td><td class="n">&mdash;</td></tr>
+              <tr><td>Log loss</td><td class="n">1.034</td><td class="n">0.997</td><td class="n">0.932</td></tr>
+              <tr><td>Brier score</td><td class="n">0.617</td><td class="n">0.594</td><td class="n">0.550</td></tr>
+              <tr><td>Accuracy</td><td class="n">49.5%</td><td class="n">52.1%</td><td class="n">58.3%</td></tr>
+              <tr><td>Backtest ROI, 2% edge threshold</td><td class="n">&minus;20.1%</td><td class="n">&minus;15.0%</td><td class="n">&mdash;</td></tr>
               <tr><td>Bets placed</td><td class="n">769</td><td class="n">761</td><td class="n">&mdash;</td></tr>
             </tbody>
-            <caption>836 held-out matches. Market probabilities are vig-free closing odds. Lower is better for log loss and Brier score. Selected half-life: 1,095 days.</caption>
+            <caption>837 held-out matches. Market probabilities are vig-free closing odds. Lower is better for log loss and Brier score. Selected half-life: 540 days.</caption>
           </table>
         </div>
         <p>Time decay is a real improvement over the static model, but the market stays well ahead on every metric, and betting on the model's disagreements with the market loses money at every edge threshold I tried. The honest conclusion is that the closing market is efficient against a goals-only model, and the &ldquo;edges&rdquo; the model finds are mostly its own errors.</p>
@@ -82,7 +82,7 @@
           <li>A strong benchmark changes the question. Beating a naive baseline is easy; the useful measurement is the size of the gap to the market and where it comes from.</li>
           <li>Proper scoring rules and calibration tell you far more about a probabilistic model than accuracy does, and a backtest is a check on the model, not a target to optimize.</li>
           <li>Chronological splits matter. Tuning the half-life on a validation window inside the training period keeps the test set clean.</li>
-          <li>The selected half-life sits at the edge of the search grid, so the grid should be extended. Natural next steps are a Dixon&ndash;Coles low-score correction, refitting before each matchday, and closing-line-value analysis.</li>
+          <li>Validation can mislead in a regime change. The tuning data ends right after 2020&ndash;21, a season played mostly without crowds when home advantage nearly vanished, so validation favored a longer half-life (540 days) than the test set would have (180 days). Natural next steps are a Dixon&ndash;Coles low-score correction, refitting before each matchday, and closing-line-value analysis.</li>
         </ul>
 
         <h2>Code</h2>

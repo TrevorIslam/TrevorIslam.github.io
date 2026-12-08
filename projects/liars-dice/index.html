@@ -70,22 +70,22 @@
               <tr><td>Random</td><td class="n">2.2%</td><td class="n">33.2%</td></tr>
               <tr><td>Aggressive heuristic</td><td class="n">27.4%</td><td class="n">93.0%</td></tr>
               <tr><td>Mixed heuristic</td><td class="n">35.4%</td><td class="n">&mdash;</td></tr>
-              <tr><td>Conservative heuristic</td><td class="n">98.6%</td><td class="n">99.4%</td></tr>
+              <tr><td>Conservative heuristic</td><td class="n">98.7%</td><td class="n">99.4%</td></tr>
               <tr><td>DQN, phase 1 (random opponents only)</td><td class="n">2.9%</td><td class="n">92.9%</td></tr>
               <tr class="hl"><td>DQN, final (fine-tuned on mixed)</td><td class="n">99.4%</td><td class="n">99.8%</td></tr>
             </tbody>
             <caption>2,000 games per cell, 3 players &times; 5 dice, ones wild. Standard errors are roughly 0.2 to 1.1 percentage points.</caption>
           </table>
         </div>
-        <p>Two results matter. First, the phase-1 agent, trained only against random opponents, collapses to 2.9% once opponents play sensibly; fine-tuning against the heuristics brings it to 99.4%. Second, the simple conservative heuristic already wins 98.6% in the same setting, so the final agent matches the best hand-written strategy and edges it by under a percentage point. It does not dominate it.</p>
+        <p>Two results matter. First, the phase-1 agent, trained only against random opponents, collapses to 2.9% once opponents play sensibly; fine-tuning against the heuristics brings it to 99.4%. Second, the simple conservative heuristic already wins 98.6% in the same setting, so against that field the final agent only matches the best hand-written strategy. The harder test is playing against two copies of the conservative heuristic itself: there the agent wins 43.0% of games [40.8, 45.1], while the heuristic wins 29.4% from the same seat and an equal player would expect 33%. Retraining from scratch with 5 seeds reproduces both the phase-1 collapse and the phase-2 recovery.</p>
 
         <h2>What I learned</h2>
         <ul>
           <li>An agent overfits to its opponents just as a model overfits to its training data. The distribution of opponents is part of the training set.</li>
           <li>Simple expected-value reasoning goes a long way. A rule that calls when a bid exceeds what the unseen dice should contain is a strong baseline, and any learned agent should be measured against it, not against random play.</li>
-          <li>The metric needs to be the thing you care about. My original evaluation counted an episode as a &ldquo;win&rdquo; when cumulative reward was positive, which overstates how often the agent wins the game; the table above counts actual game wins.</li>
+          <li>The metric needs to be the thing you care about. Our original evaluation counted an episode as a &ldquo;win&rdquo; when cumulative reward was positive, which overstates how often the agent wins the game; the table above counts actual game wins.</li>
         </ul>
-        <p>Next steps we would want before calling this finished: self-play or a population of past agents, a head-to-head against the conservative heuristic alone, an exact Bayesian baseline for the probability a bid is true, other table sizes, and several training seeds.</p>
+        <p>Next steps: self-play or a population of past agents, an exact Bayesian baseline for the probability a bid is true, and closing the gap at larger tables, where the conservative heuristic still beats the agent at 4 and 5 players.</p>
 
         <h2>Code</h2>
         <ul class="code-links">
